@@ -4,8 +4,7 @@ CustomQuests provides highly customizable Lua-based quests.
 
 ## Quests
 Quests are located in the `quests` folder, with each quest having an entry in the `quests.json` file, as follows:
-```
-#!js
+```js
   {
     "Description": "This is an example description!",
     "FriendlyName": "Example",
@@ -29,8 +28,7 @@ There are also global functions; see [here](https://github.com/MarioE/CustomQues
 Triggers form the backbone of quests; they are conditions that, if met, will cause progress with an optional callback occurring when the condition is met. They may be added using `AddTrigger(trigger, prioritize = false)`. The prioritize parameter indicates whether to push the trigger to the front to be immediately dealt with or to the back to be handled after previous triggers.
 
 For example,
-```
-#!lua
+```lua
 trigger = DropItems(party, "Dirt Block", 10)
 trigger.Callback = function()
     party:SendMessage("You dropped dirt!", Color.Yellow)
@@ -50,8 +48,7 @@ To end the quest, use `Complete(isSuccess)`.
 Below are some examples.
 
 ### Specifying an arbitrary trigger
-```
-#!lua
+```lua
 function MakeTrigger()
     local trigger = Condition(function()
         return party.Leader.TPLayer.statLife < 100
@@ -67,8 +64,7 @@ AddTrigger(MakeTrigger())
 ```
 
 ### Specifying a time limit on a trigger
-```
-#!lua
+```lua
 triggerA1 = KillNpcs(party, "Green Slime", 10)
 triggerA1.Callback = function()
    party:SendSuccessMessage("You succeeded! Leader, type accept to claim the reward.")
