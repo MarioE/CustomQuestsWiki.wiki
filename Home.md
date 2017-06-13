@@ -87,3 +87,61 @@ AddTrigger(Any(triggerA1, triggerB1))
 
 party:SendInfoMessage("You have 1 minute to kill 10 green slimes.")
 ```
+
+## Example 1
+```lua
+require "quests/utils"
+
+t1 = ChatResponse(party, "heads", true)
+t1.Callback = function()
+	party:SendMessage("Very well; heads it is.", Color.Magenta)
+	QuickWait(1, function()
+	    party:SendMessage("I ask that you kill 5 green slimes for me, please.", Color.Magenta)
+		SpawnMob("Green Slime", 4284, 492, 20, 10)
+	end)
+	QuickKillNpcs("Green Slime", 5, function()
+		party:SendMessage("Nice job! Here are your rewards.", Color.Magenta)
+	end)
+	QuickWait(1, function()
+		party:GiveItem("S.D.M.G.", 1, 82)
+		party:GiveItem("Luminite Bullet", 999)
+	end)
+end
+
+t2 = ChatResponse(party, "tails", true)
+t2.Callback = function()
+	party:SendMessage("Very well; tails it is. Please give me a dirt block.", Color.Magenta)
+	QuickDropItems("Dirt Block", 1, function()
+		party:SendMessage("Thank you for you generosity. This will not go unnoticed.", Color.Magenta)
+	end)
+end
+
+AddTrigger(Any(t1, t2))
+
+party:SendMessage("Leader, flip a coin and tell me whether it was heads or tails.", Color.Magenta)
+party:Teleport(4284, 492)
+```
+
+## Example 2
+```lua
+require "quests/utils"
+
+QuickChatResponse("man", false, function()
+	party:SendMessage("How did you know!?", Color.Magenta)
+end)
+QuickWait(1, function()
+	SetBlocks(4284, 492, 4285, 494, "lava")
+	party:SendTileSquare(4284, 492, 5)
+	party:SendMessage("Take that for your insolence!", Color.Magenta)
+end)
+QuickWait(1, function()
+	SetBlocks(4284, 492, 4285, 494, "air")
+	party:SendTileSquare(4284, 492, 5)
+	party:Heal(600)
+	party:SendMessage("Hope you didn't mind the lava bath. Get out now.", Color.Magenta)
+	--Complete(true)
+end)
+
+party:SendMessage("What has four legs in the morning, two legs at noon, and three legs in the evening?", Color.Magenta)
+party:Teleport(4284, 492)
+```
