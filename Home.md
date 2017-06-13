@@ -21,9 +21,9 @@ The `Name` property is used for internal uses, but the `FriendlyName` property i
 The party properties are fairly obvious.
 
 ## Writing your own Quests
-Available to your Lua script is the global variable `party`, which is either the party that accepted the quest or the singular player that accepted the quest. See [here](https://bitbucket.org/MarioE27/customquests/wiki/Party) for more information.
+Available to your Lua script is the global variable `party`, which is either the party that accepted the quest or the singular player that accepted the quest. See [here](https://github.com/MarioE/CustomQuestsWiki/wiki/Parties) for more information.
 
-There are also global functions; see [here](https://bitbucket.org/MarioE27/customquests/wiki/Functions) for more information. Included also is a `utils.lua` file, which you may use with `require "utils"`.
+There are also global functions; see [here](https://github.com/MarioE/CustomQuestsWiki/wiki/Functions) for more information. Included also is a `utils.lua` file, which you may use with `require "utils"`.
 
 ### Triggers
 Triggers form the backbone of quests; they are conditions that, if met, will cause progress with an optional callback occurring when the condition is met. They may be added using `AddTrigger(trigger, prioritize = false)`. The prioritize parameter indicates whether to push the trigger to the front to be immediately dealt with or to the back to be handled after previous triggers.
@@ -41,7 +41,7 @@ AddTrigger(trigger)
 
 will add a trigger that tests if the party collectively drops 10 dirt blocks, and if so, sends "You dropped dirt!" to everyone.
 
-See [here](https://bitbucket.org/MarioE27/customquests/wiki/Triggers) for more information.
+See [here](https://github.com/MarioE/CustomQuestsWiki/wiki/Triggers) for more information.
 
 ### Ending the Quest
 To end the quest, use `Complete(isSuccess)`.
