@@ -15,4 +15,4 @@ A party consists of multiple players in a specifically formed party or an ad hoc
 * `SendWarningMessage(message)`: Sends a warning message to everyone in the party.
 * `Teleport(x, y)`: Teleports everyone in the party.
 
-To obtain the party leader, use `party.Leader`. The `utils.lua` script contains a `ForEachPlayer(party, callback)` function, which applies a callback to every player object in the party.
+To obtain the party count, use `party.Count`. To obtain the party leader, use `party.Leader`.
