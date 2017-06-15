@@ -70,20 +70,17 @@ AddTrigger(MakeTrigger())
 ```lua
 triggerA1 = KillNpcs(party, "Green Slime", 10)
 triggerA1.Callback = function()
-   party:SendSuccessMessage("You succeeded! Leader, type accept to claim the reward.")
-   AddTrigger(triggerA2)
-end
-
-triggerA2 = ChatResponse(party, "accept")
-triggerA2.Callback = function()
-   party:GiveItem("Gold Coin")
-   Complete(true)
+    party:SendSuccessMessage("You succeeded! Leader, type accept to claim the reward.")
+    QuickChatResponse("accept", function()
+        party:GiveItem("Gold Coin")
+        Complete(true)
+    end)
 end
 
 triggerB1 = Wait(TimeSpan.FromMinutes(1))
 triggerB1.Callback = function()
-   party:SendErrorMessage("You ran out of time!")
-   Complete(false)
+    party:SendErrorMessage("You ran out of time!")
+    Complete(false)
 end
 
 AddTrigger(Any(triggerA1, triggerB1))
