@@ -102,6 +102,7 @@ end
 
 QuickWait(5, function()
     party:SendInfoMessage("Waited another 5 seconds.")
-end)```
+end)
+```
 
 Now, if a player quits the server after receiving checkpoint A and rejoins the server, `state` will be `Checkpoint A` and the first trigger is skipped.
