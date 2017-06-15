@@ -22,6 +22,8 @@ The party properties are fairly obvious.
 ## Writing your own Quests
 Available to your Lua script is the global variable `party`, which is either the party that accepted the quest or the singular player that accepted the quest. See [here](https://github.com/MarioE/CustomQuestsWiki/wiki/Parties) for more information.
 
+Imported are all Terraria types, meaning you can use functions in `WorldGen` and `Wiring` for instance, provided that they use CLR-compliant types. All System types are also imported, meaning you can use basic types such as `TimeSpan`.
+
 There are also global functions; see [here](https://github.com/MarioE/CustomQuestsWiki/wiki/Functions) for more information. Included also is a `utils.lua` file, which you may use with `require "utils"`.
 
 ### Triggers
