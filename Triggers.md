@@ -11,3 +11,12 @@ The following are the available triggers:
 * `Wait(delay)`: Satisfied after a delay has occurred.
 
 In the `utils.lua` script provided, there are "quick" versions of all of these except `All` and `Any`. They take an extra callback argument at the end, but are immediately added to the trigger list when called.
+
+## DropItems: `itemName` being `nil`
+Use `nil` if you want all item drops to be counted. Useful for tricking players into dropping a specific item when really anything works.
+
+## InArea: `isEveryone`
+Use `true` if you want all of the party to be in the area, or `false` if at least one person has to be in the area. For example, the first use case could be having everyone in the area for a boss to spawn, or the second use case would be to spring any sort of trap is someone goes in that area.
+
+## KillNpcs: `npcName` being `nil`
+Use `nil` if you want all NPC kills to be counted. This is useful for simulating escort missions.
