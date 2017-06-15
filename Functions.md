@@ -25,12 +25,57 @@ The following are available functions when importing `utils.lua`:
 * `MatchesWall(x, y, id)`: Determines whether the block at the coordinates matches the ID.
 * `QuickChatResponse(response, onlyLeader, callback)`: Shorthand for
 ```lua
-local trigger = ChatResponse(response, onlyLeader)
+local trigger = ChatResponse(party, response, onlyLeader)
 trigger.Callback = callback
 AddTrigger(trigger)
 ```
+* `QuickCondition(condition, callback)`: Shorthand for
+```lua
+local trigger = Condition(condition)
+trigger.Callback = callback
+AddTrigger(trigger)
+```
+* `QuickDropItems(name, amount, callback)`: Shorthand for
+```lua
+local trigger = DropItems(party, name, amount)
+trigger.Callback = callback
+AddTrigger(trigger)
+```
+* `QuickInArea(x, y, x2, y2, isEveryone, callback)`: Shorthand for
+```lua
+local trigger = InArea(party, x, y, x2, y2, isEveryone)
+trigger.Callback = callback
+AddTrigger(trigger)
+```
+* `QuickKillNpcs(name, amount, callback)`: Shorthand for
+```lua
+local trigger = KillNpcs(party, name, amount)
+trigger.Callback = callback
+AddTrigger(trigger)
+```
+* `QuickWait(seconds, callback)`: Shorthand for
+```lua
+local trigger = Wait(TimeSpan.FromSeconds(seconds))
+trigger.Callback = callback
+AddTrigger(trigger)
+```
+* `SetBlock(x, y, id)`: Sets the block at the coordinates.
+* `SetBlocks(x, y, x2, y2, id)`: Sets the blocks in the area.
+* `SetWall(x, y, id)`: Sets the wall at the coordinates.
+* `SetWalls(x, y, x2, y2, id)`: Sets the walls in the area.
 
 ## Examples
+
+### Waiting until a tree is cut down
+```lua
+require "quests/utils"
+
+QuickCondition(function()
+    return CountBlocks(4200, 400, 4210, 450, 5) == 0
+end, function()
+    party:SendInfoMessage("You've cut down the trees!")
+end)
+```
 
 ### Placing and editing a chest
 ```lua
