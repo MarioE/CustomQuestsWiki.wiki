@@ -15,3 +15,23 @@ The following are the available global functions.
 * `RevokeQuest(name)`: Revokes the quest with the given name.
 * `SetQuestState(state)`: Sets the quest state (a string). This quest state will be saved if a player leaves and rejoins.
 * `UnlockQuest(name)`: Unlocks the quest with the given name.
+
+## Examples
+
+### Saving Quest State
+```lua
+require "quests/utils"
+
+state = GetQuestState()
+if state != "Checkpoint A" then
+    QuickWait(5, function()
+        party:SendInfoMessage("Waited 5 seconds. Reached checkpoint A")
+        SetQuestState("Checkpoint A")
+    end)
+end
+
+QuickWait(5, function()
+    party:SendInfoMessage("Waited another 5 seconds.")
+end)```
+
+Now, if a player quits the server after receiving checkpoint A and rejoins the server, `state` will be `Checkpoint A` and the first trigger is skipped.
