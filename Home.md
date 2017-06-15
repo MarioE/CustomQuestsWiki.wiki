@@ -145,3 +145,29 @@ end)
 party:SendMessage("What has four legs in the morning, two legs at noon, and three legs in the evening?", Color.Magenta)
 party:Teleport(4284, 492)
 ```
+
+## Example 3
+```lua
+require "quests/utils"
+
+party:SendMessage("Hello. Go to the right island, and a chest shall spawn.", Color.Magenta)
+party:Teleport(4284, 492)
+
+QuickInArea(4295, 489, 4303, 492, true, function()
+	local chest = PlaceChest(4302, 494, 2)
+	party:SendTileSquare(4302, 494, 3)
+	chest.item[0].netID = 1553
+	chest.item[0].stack = 1
+end)
+QuickWait(5, function()
+	party:SendMessage("The key can be found from these zombies.", Color.Magenta)
+	SpawnMob("Zombie", 4302, 494, 10, 5)
+end)
+QuickKillNpcs("Zombie", 5, function()
+	party:GiveItem("Golden Key")
+	party:SendMessage("Here is your key. Now retrieve the item!", Color.Magenta)
+end)
+QuickDropItems("S.D.M.G.", 1, function()
+	party:SendMessage("Thank you for returning the item.", Color.Magenta)
+	Complete(true)
+end)```
