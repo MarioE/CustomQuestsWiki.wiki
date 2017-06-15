@@ -17,7 +17,31 @@ The following are the available global functions.
 * `SetQuestState(state)`: Sets the quest state (a string). This quest state will be saved if a player leaves and rejoins.
 * `UnlockQuest(name)`: Unlocks the quest with the given name.
 
+The following are available functions when importing `utils.lua`:
+* `CountBlocks(x, y, x2, y2, id)`: Counts the blocks matching the ID in the area.
+* `CountWalls(x, y, x2, y2, id)`: Counts the walls matching the ID in the area.
+* `ForEachPlayer(callback)`: Applies the callback to each `TSPlayer` object in the team.
+* `MatchesBlock(x, y, id)`: Determines whether the block at the coordinates matches the ID.
+* `MatchesWall(x, y, id)`: Determines whether the block at the coordinates matches the ID.
+* `QuickChatResponse(response, onlyLeader, callback)`: Shorthand for
+```lua
+local trigger = ChatResponse(response, onlyLeader)
+trigger.Callback = callback
+AddTrigger(trigger)
+```
+
 ## Examples
+
+### Placing and editing a chest
+```lua
+require "quests/utils"
+
+local chest = PlaceChest(4200, 500, 2) -- Locked golden chest
+chest.item[0].netID = 1553 -- SDMG
+chest.item[0].stack = 1
+chest.item[0].prefix = 83 -- Unreal
+```
+You can access the `item` field of a chest object to edit the chest items.
 
 ### Saving Quest State
 ```lua
