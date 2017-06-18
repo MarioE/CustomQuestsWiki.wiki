@@ -41,6 +41,12 @@ local trigger = DropItems(party, name, amount)
 trigger.Callback = callback
 AddTrigger(trigger)
 ```
+* `QuickGatherItems(name, amount, callback)`: Shorthand for
+```lua
+local trigger = GatherItems(party, name, amount)
+trigger.Callback = callback
+AddTrigger(trigger)
+```
 * `QuickInArea(x, y, x2, y2, isEveryone, callback)`: Shorthand for
 ```lua
 local trigger = InArea(party, x, y, x2, y2, isEveryone)
