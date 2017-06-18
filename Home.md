@@ -10,6 +10,7 @@ Quests are located in the `quests` folder, with each quest having an entry in th
     "FriendlyName": "Example",
     "MaxConcurrentParties": 100,
     "MaxPartySize": 1,
+    "MaxRepeats": 0,
     "MinPartySize": 1,
     "Name": "example",
     "RequiredRegionName": null
@@ -18,7 +19,7 @@ Quests are located in the `quests` folder, with each quest having an entry in th
 
 The `Name` property is used for internal uses, but the `FriendlyName` property is always used when communicating with users. There must also be a corresponding `name.lua` file, which will be run when the quest is accepted by a user.
 
-The party properties are fairly obvious. The `RequiredRegionName` property indicates what region a user has to be in to see the quest and accept the quest. If `null`, then no region is required.
+The `MaxRepeats` property indicates the maximum number of times this quest can be repeated. If it is negative, then it may always be repeated. The party properties are fairly obvious. The `RequiredRegionName` property indicates what region a user has to be in to see the quest and accept the quest. If `null`, then no region is required.
 
 ## Writing your own Quests
 Available to your Lua script is the global variable `party`, which is either the party that accepted the quest or the singular player that accepted the quest. See [here](https://github.com/MarioE/CustomQuestsWiki/wiki/Parties) for more information.
