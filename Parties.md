@@ -5,6 +5,7 @@ A party consists of multiple players in a specifically formed party or an ad hoc
 * `Damage(damage)`: Damages everyone in the party.
 * `GiveItem(name, stackSize = 1, prefix = 0)`: Gives the specified item to everyone in the party.
 * `Heal(health)`: Heals everyone in the party.
+* `RemoveItems(name, stackSize = 1, prefix = 0)`: Removes the specified item from everyone in the party. Requires SSC.
 * `RevokeQuest(name)`: Revokes the quest for everyone in the party.
 * `SendData(packetType, text = "", number = 0, number2 = 0, number3 = 0, number4 = 0, number5 = 0)`: Sends a packet to everyone in the party.
 * `SendErrorMessage(message)`: Sends an error message to everyone in the party.
