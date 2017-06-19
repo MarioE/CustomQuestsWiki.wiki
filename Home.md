@@ -28,6 +28,8 @@ Imported are all Terraria types, meaning you can use functions in `WorldGen` and
 
 There are also global functions; see [here](https://github.com/MarioE/CustomQuestsWiki/wiki/Functions) for more information. Included also is a `utils.lua` file, which you may use with `require "utils"`.
 
+Set the global variable `OnAbort` to a function in order to have that function run when the quest is aborted. Useful for removing items from players.
+
 ### Triggers
 Triggers form the backbone of quests; they are conditions that, if met, will cause progress with an optional callback occurring when the condition is met. They may be added using `AddTrigger(trigger, prioritize = false)`. The prioritize parameter indicates whether to push the trigger to the front to be immediately dealt with or to the back to be handled after previous triggers.
 
