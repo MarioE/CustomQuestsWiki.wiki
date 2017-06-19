@@ -12,6 +12,7 @@ A party consists of multiple players in a specifically formed party or an ad hoc
 * `SendInfoMessage(message)`: Sends an informational message to everyone in the party.
 * `SendMessage(message, color)`: Sends a message to everyone in the party.
 * `SendMessage(message, r, g, b)`: Sends a message to everyone in the party.
+* `SendStatus(status)`: Sends the status to everyone in the party.
 * `SendSuccessMessage(message)`: Sends a success message to everyone in the party.
 * `SendTileSquare(x, y, radius = 1)`: Sends the tile square to the party. **This is required if you modify tiles!**
 * `SendWarningMessage(message)`: Sends a warning message to everyone in the party.
