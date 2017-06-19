@@ -1,5 +1,5 @@
 # Functions
-The following are the available global functions.
+The following are some available global functions.
 
 * `Broadcast(message, color)`: Broadcasts the message in the given color.
 * `Broadcast(message, r, g, b)`: Broadcasts the message in the given color.
@@ -12,10 +12,10 @@ The following are the available global functions.
 * `SpawnCustomMob(name, x, y, radius = 10, amount = 1)`: Spawns the custom mob in the given area.
 * `SpawnMob(name, x, y, radius = 10, amount = 1)`: Spawns the mob in the given area.
 
+Check the `QuestFunctions.cs` file for more functions.
+
 * `GetQuestState(state)`: Gets the quest state (a string).
-* `RevokeQuest(name)`: Revokes the quest with the given name.
 * `SetQuestState(state)`: Sets the quest state (a string). This quest state will be saved if a player leaves and rejoins.
-* `UnlockQuest(name)`: Unlocks the quest with the given name.
 
 The following are available functions when importing `utils.lua`:
 * `CountBlocks(x, y, x2, y2, id)`: Counts the blocks matching the ID in the area.
