@@ -213,7 +213,6 @@ while trigger ~= nil do
     i = i + 1
 end
 for j = 1, i do
-    Console.WriteLine(triggers[i])
-    AddTrigger(Any(escort, triggers[i]))
+    AddTrigger(Any(escort, triggers[j]))
 end
 ```
