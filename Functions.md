@@ -4,6 +4,8 @@ The following are some available global functions.
 * `Broadcast(message, color)`: Broadcasts the message in the given color.
 * `Broadcast(message, r, g, b)`: Broadcasts the message in the given color.
 * `ExecuteCommand(command)`: Executes the command as the server.
+* `FindNpcByName(name)`: Finds and returns the first NPC with the specified `GivenOrTypeName`.
+* `FindNpcByType(type)`: Finds and returns the first NPC with the specified type ID.
 * `GetTile(x, y)`: Gets the tile located at the coordinates.
 * `GetTileType(tile)`: Gets the type of a tile. This is required since NLua does not handle unsigned shorts, as they are not CLR-compliant.
 * `PlaceChest(x, y, style)`: Places a chest at the coordinates, and returns the chest object.
