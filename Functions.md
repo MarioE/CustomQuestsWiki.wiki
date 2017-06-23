@@ -11,8 +11,8 @@ The following are some available global functions.
 * `PlaceChest(x, y, style)`: Places a chest at the coordinates, and returns the chest object.
 * `RandomInt(min, max)`: Gets a random integer within the range.
 * `SetTileType(tile, type)`: Sets the type of a tile. This is required since NLua does not handle unsigned shorts, as they are not CLR-compliant.
-* `SpawnCustomMob(name, x, y, radius = 10, amount = 1)`: Spawns the custom mob in the given area.
-* `SpawnMob(name, x, y, radius = 10, amount = 1)`: Spawns the mob in the given area.
+* `SpawnCustomMob(name, x, y, radius = 10, amount = 1)`: Spawns the custom mob in the given area. Returns an array of the spawned NPCs.
+* `SpawnMob(name, x, y, radius = 10, amount = 1)`: Spawns the mob in the given area. Returns an array of the spawned NPCs.
 
 Check the `QuestFunctions.cs` file for more functions.
 
