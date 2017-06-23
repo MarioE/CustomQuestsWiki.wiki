@@ -8,7 +8,8 @@ The following are some available global functions.
 * `FindNpcByType(type)`: Finds and returns the first NPC with the specified type ID.
 * `GetTile(x, y)`: Gets the tile located at the coordinates.
 * `GetTileType(tile)`: Gets the type of a tile. This is required since NLua does not handle unsigned shorts, as they are not CLR-compliant.
-* `PlaceChest(x, y, style)`: Places a chest at the coordinates, and returns the chest object.
+* `PlaceChest(x, y, style)`: Places a chest at the coordinates. This should always succeed.
+* `PutItemIntoChest(x, y, type, stack, prefix)`: Puts an item into the chest at the coordinates.
 * `RandomInt(min, max)`: Gets a random integer within the range.
 * `SetTileType(tile, type)`: Sets the type of a tile. This is required since NLua does not handle unsigned shorts, as they are not CLR-compliant.
 * `SpawnCustomMob(name, x, y, radius = 10, amount = 1)`: Spawns the custom mob in the given area. Returns an array of the spawned NPCs.
