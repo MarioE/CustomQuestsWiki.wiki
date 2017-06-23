@@ -177,3 +177,43 @@ QuickDropItems("S.D.M.G.", 1, function()
     Complete(true)
 end)
 ```
+
+## Example 4
+```lua
+require "quests/utils"
+
+party:SendMessage("Hello. Keep the guide alive, please. Now kill 5 blue slimes.", Color.Magenta)
+party:Teleport(4284, 492)
+guide = FindNpcByType(22)
+
+QuickKillNpcs("Blue Slime", 5, function()
+    party:SendInfoMessage("Successfully killed 5 blue slimes.")
+    party:SendMessage("Now drop 1 gel.", Color.Magenta)
+end)
+QuickDropItems("Gel", 1, function()
+    party:SendInfoMessage("Successfully dropped 1 gel.")
+end)
+
+-- BELOW MAINTAINS THE ESCORT TRIGGER
+
+escort = Condition(function()
+    return guide.life < 0
+end)
+escort.Callback = function()
+    party:SendWarningMessage("The guide has died.")
+    Complete(false)
+end
+
+trigger = PopTrigger()
+triggers = {}
+i = 1
+while trigger ~= nil do
+    triggers[i] = trigger
+    trigger = PopTrigger()
+    i = i + 1
+end
+for j = 1, i do
+    Console.WriteLine(triggers[i])
+    AddTrigger(Any(escort, triggers[i]))
+end
+```
