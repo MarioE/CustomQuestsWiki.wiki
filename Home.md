@@ -212,7 +212,7 @@ while trigger ~= nil do
     trigger = PopTrigger()
     i = i + 1
 end
-for j = 1, i do
+for j = 1, i - 1 do
     AddTrigger(Any(escort, triggers[j]))
 end
 ```
