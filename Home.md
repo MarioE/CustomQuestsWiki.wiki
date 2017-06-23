@@ -159,10 +159,8 @@ party:SendMessage("Hello. Go to the right island, and a chest shall spawn.", Col
 party:Teleport(4284, 492)
 
 QuickInArea(4295, 489, 4303, 492, true, function()
-    local chest = PlaceChest(4302, 494, 2)
-    party:SendTileSquare(4302, 494, 3)
-    chest.item[0].netID = 1553
-    chest.item[0].stack = 1
+    PlaceChest(4302, 494, 2)
+    PutItemIntoChest(4302, 494, 1553)
 end)
 QuickWait(5, function()
     party:SendMessage("The key can be found from these zombies.", Color.Magenta)
