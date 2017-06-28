@@ -192,8 +192,6 @@ QuickDropItems("Gel", 1, function()
     party:SendInfoMessage("Successfully dropped 1 gel.")
 end)
 
--- BELOW MAINTAINS THE ESCORT TRIGGER
-
 escort = Condition(function()
     return guide.life < 0
 end)
@@ -201,16 +199,5 @@ escort.Callback = function()
     party:SendWarningMessage("The guide has died.")
     Complete(false)
 end
-
-trigger = PopTrigger()
-triggers = {}
-i = 1
-while trigger ~= nil do
-    triggers[i] = trigger
-    trigger = PopTrigger()
-    i = i + 1
-end
-for j = 1, i - 1 do
-    AddTrigger(Any(escort, triggers[j]))
-end
+AddTrigger(escort, "escort")
 ```
