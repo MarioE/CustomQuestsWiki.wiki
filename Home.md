@@ -47,6 +47,9 @@ will add a trigger that tests if the party collectively drops 10 dirt blocks, an
 
 See [here](https://github.com/MarioE/CustomQuestsWiki/wiki/Triggers) for more information.
 
+### Threads
+Threads are continuous lines of triggers. A quest usually has one main thread, but can have multiple threads which all run in parallel. This is extremely useful for escort quests, see example 4 below.
+
 ### Ending the Quest
 To end the quest, use `Complete(isSuccess)`.
 
